@@ -3,80 +3,156 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZenCal — Bienestar en Lima</title>
+  <title>ZenCal — Servicios de Bienestar y Salud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ENCABEZADO SEMÁNTICO -->
-  <header class="navbar">
-    <div class="logo">
-      <span>🌿</span>
-      <span>ZenCal</span>
-    </div>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Inicio</a>
-      <a href="#sedes">Sedes</a>
-      <a href="#servicios">Servicios</a>
-      <a href="perfil.html">Mi Perfil <span id="badge-reservas" class="nav-badge">0</span></a>
+  <!-- ENCABEZADO ESTILO FIGMA -->
+  <header class="topbar">
+    <a href="index.html" class="brand-logo" aria-label="ZenCal Inicio">
+      <span class="brand-mark">🌿</span>
+      <span class="brand-name">ZenCal</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="#negocios" class="nav-pill">¿Eres empresa?</a>
+      <a href="#servicios" class="nav-link-item">Menú ☰</a>
+      <a href="perfil.html" class="nav-link-item">
+        Perfil <span id="badge-reservas" class="nav-count">0</span> 👤
+      </a>
     </nav>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="container">
-    
-    <section class="hero">
-      <h1>Encuentra tu equilibrio y bienestar</h1>
-      <p>Reserva masajes, yoga y terapias en Miraflores y San Isidro con confirmación inmediata.</p>
-      <a href="#servicios" class="btn-secondary">Reservar Ahora</a>
-    </section>
+  <main class="page-wrapper">
 
-    <section id="sedes" class="section-block">
-      <h2>Nuestras Sedes</h2>
-      <div class="cards-grid">
-        <article class="card-sede">
-          <h3>Sede Miraflores</h3>
-          <p>Av. Larco 450 — Masajes y relajación profunda.</p>
-          <button type="button" class="btn-secondary btn-filtrar-sede" data-sede="Miraflores">Ver Servicios en Miraflores</button>
-        </article>
-        <article class="card-sede">
-          <h3>Sede San Isidro</h3>
-          <p>Calle Los Pinos 210 — Yoga, pilates y salud integral.</p>
-          <button type="button" class="btn-secondary btn-filtrar-sede" data-sede="San Isidro">Ver Servicios en San Isidro</button>
-        </article>
+    <!-- HERO Y BUSCADOR (DESKTOP - 1) -->
+    <section class="hero-figma">
+      <h1 class="display-title">SERVICIOS DE BIENESTAR Y SALUD</h1>
+
+      <div class="search-box-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="buscador-servicios"
+          class="search-input"
+          placeholder="¿Qué servicio buscas? (masajes, yoga, spa, pilates...)"
+          aria-label="¿Qué servicio buscas?"
+        >
+      </div>
+
+      <div class="hero-banner">
+        <img
+          src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80"
+          alt="Vela aromática, lavanda y sesión de bienestar en ZenCal"
+          class="hero-banner-img"
+        >
       </div>
     </section>
 
-    <section id="servicios" class="section-block">
-      <h2>Catálogo de Servicios</h2>
-      
-      <!-- FILTROS DINÁMICOS -->
-      <div class="filtros-bar" role="group" aria-label="Filtrar servicios por sede">
-        <button type="button" class="filtro-btn active" data-filtro="Todas">Todas las sedes</button>
-        <button type="button" class="filtro-btn" data-filtro="Miraflores">Miraflores</button>
-        <button type="button" class="filtro-btn" data-filtro="San Isidro">San Isidro</button>
+    <!-- CATEGORÍAS DE SERVICIOS (DESKTOP - 1) -->
+    <section id="servicios" class="section-figma">
+      <div class="section-head-row">
+        <h2 class="section-heading">SERVICIOS</h2>
+        <button type="button" id="btn-mostrar-todos" class="btn-link-reset">Ver todas las opciones</button>
       </div>
 
-      <!-- LISTA RENDERIZADA POR JAVASCRIPT -->
-      <div id="lista-servicios" class="cards-list"></div>
+      <div id="grid-categorias" class="categorias-grid"></div>
+    </section>
+
+    <!-- ELIGE TU MEJOR OPCIÓN / EMPRESAS DISPONIBLES (DESKTOP - 7) -->
+    <section id="empresas-disponibles" class="section-figma empresas-section">
+      <div class="empresas-layout">
+        <div class="empresas-left">
+          <h2 id="titulo-empresas" class="display-title empresas-title">ELIGE TU MEJOR OPCIÓN</h2>
+          <p id="subtitulo-empresas" class="empresas-sub">
+            Selecciona una categoría o centro disponible para agendar tu cita.
+          </p>
+          <div class="empresas-photo-card">
+            <img
+              id="imagen-empresa-destacada"
+              src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80"
+              alt="Terapia corporal y relajación en centro afiliado a ZenCal"
+            >
+          </div>
+        </div>
+
+        <div class="empresas-right">
+          <div class="empresas-col-header">
+            <span class="empresas-label">EMPRESAS DISPONIBLES</span>
+            <span id="contador-empresas" class="empresas-count"></span>
+          </div>
+          <div id="lista-empresas" class="empresas-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZENCAL PARA LOS NEGOCIOS (DESKTOP - 1) -->
+    <section id="negocios" class="section-figma negocios-section">
+      <div class="negocios-grid">
+        <div class="negocios-left">
+          <h2 class="negocios-title">ZenCal para los negocios</h2>
+          <span class="negocios-colon" aria-hidden="true">:</span>
+          <div class="negocios-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80"
+              alt="Camillas y espacio de bienestar para centros afiliados"
+            >
+          </div>
+        </div>
+
+        <div class="negocios-right">
+          <p class="negocios-copy">
+            Haz que más personas conozcan tu negocio y encuentren fácilmente los servicios que ofreces.
+            Con ZenCal podrás mostrar tus servicios, horarios y disponibilidad, mientras recibes reservas
+            de nuevos clientes de una forma sencilla y organizada. Únete a ZenCal y sé parte de una
+            plataforma que conecta tu negocio con personas que buscan bienestar y quieren reservar de
+            manera rápida y fácil.
+          </p>
+          <button type="button" id="btn-mas-info-negocios" class="btn-dark-pill">
+            Más información →
+          </button>
+          <div id="info-negocios-expandida" class="negocios-extra" hidden>
+            <p>
+              <strong>Sedes y aliados en Lima:</strong> Miraflores (Av. Larco 450), San Isidro (Calle Los Pinos 210),
+              Barranco, Surco y Magdalena. Agenda en tiempo real y sincronización directa con Google Calendar.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <!-- MODAL DE RESERVA -->
+  <!-- PIE DE PÁGINA CON REDES SOCIALES (DESKTOP - 1) -->
+  <footer class="footer-figma">
+    <div class="footer-social-row">
+      <span class="footer-social-label">Síguenos en nuestras redes sociales</span>
+      <span class="footer-colon" aria-hidden="true">:</span>
+      <div class="social-pills">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill">↗ Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-pill">↗ TikTok</a>
+        <a href="https://whatsapp.com" target="_blank" rel="noopener" class="social-pill">↗ WhatsApp</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 ZenCal. Todos los derechos reservados. | Lima, Perú</p>
+  </footer>
+
+  <!-- MODAL INTERACTIVO DE RESERVA + GOOGLE CALENDAR -->
   <div id="modal-reserva" class="modal-overlay" aria-hidden="true">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
       <div class="modal-header">
-        <h3 id="modal-titulo">Reservar Cita</h3>
+        <h3 id="modal-titulo">Reservar Cita en ZenCal</h3>
         <button type="button" id="cerrar-modal" class="btn-close" aria-label="Cerrar">&times;</button>
       </div>
 
       <form id="form-reserva" class="modal-form">
-        <input type="hidden" id="reserva-id-edicion" value="">
-        
         <div class="resumen-servicio">
           <p><strong id="modal-servicio-nombre">Servicio</strong></p>
-          <p id="modal-servicio-detalle" class="texto-suave">Sede • Duración • Precio</p>
+          <p id="modal-servicio-detalle" class="texto-suave">Centro • Distrito • Duración • Precio</p>
         </div>
 
         <div class="form-group">
@@ -86,10 +162,12 @@
 
         <div class="form-group">
           <label for="reserva-hora">Horario disponible</label>
-          <select id="reserva-hora" required>
+          <div id="chips-horarios" class="horarios-grid"></div>
+          <select id="reserva-hora" required class="sr-select-fallback">
             <option value="">Selecciona un horario</option>
             <option value="09:00">09:00 AM</option>
             <option value="11:00">11:00 AM</option>
+            <option value="13:00">01:00 PM</option>
             <option value="15:00">03:00 PM</option>
             <option value="16:00">04:00 PM</option>
             <option value="18:00">06:00 PM</option>
@@ -112,10 +190,10 @@
         </div>
       </form>
 
-      <!-- CONFIRMACIÓN TRAS RESERVAR -->
       <div id="reserva-confirmada-box" class="confirmacion-box" style="display: none;">
         <div class="check-icon">✅</div>
-        <h4>¡Reserva Confirmada!</h4>
+        <h4 class="display-title" style="font-size: 24px;">RESERVA CONFIRMADA</h4>
+        <p style="font-weight: 600; margin-bottom: 6px;">¡¡Gracias por elegirnos!!</p>
         <p id="confirmacion-texto"></p>
         <div class="confirmacion-links">
           <a id="btn-google-calendar" href="#" target="_blank" rel="noopener" class="btn-calendar">
@@ -126,11 +204,6 @@
       </div>
     </div>
   </div>
-
-  <!-- PIE DE PÁGINA SEMÁNTICO -->
-  <footer>
-    <p>&copy; 2026 ZenCal. Todos los derechos reservados. | Lima, Perú</p>
-  </footer>
 
   <script src="script.js" defer></script>
 </body>
