@@ -4,80 +4,113 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZenCal — Mi Perfil y Reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ENCABEZADO -->
-  <header class="navbar">
-    <div class="logo">
-      <span>🌿</span>
-      <span>ZenCal</span>
-    </div>
-    <nav class="nav-links">
-      <a href="index.html">Inicio</a>
-      <a href="index.html#sedes">Sedes</a>
-      <a href="index.html#servicios">Servicios</a>
-      <a href="perfil.html" class="active">Mi Perfil <span id="badge-reservas" class="nav-badge">0</span></a>
+  <!-- ENCABEZADO ESTILO FIGMA -->
+  <header class="topbar">
+    <a href="index.html" class="brand-logo" aria-label="ZenCal Inicio">
+      <span class="brand-mark">🌿</span>
+      <span class="brand-name">ZenCal</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="index.html#negocios" class="nav-pill">¿Eres empresa?</a>
+      <a href="index.html#servicios" class="nav-link-item">Menú ☰</a>
+      <a href="perfil.html" class="nav-link-item active">
+        Perfil <span id="badge-reservas" class="nav-count">0</span> 👤
+      </a>
     </nav>
   </header>
 
-  <!-- CONTENIDO DE PERFIL -->
-  <main class="container">
-    <section class="hero">
-      <div class="avatar-perfil">👤</div>
-      <h1 id="perfil-nombre">Fabiola Blanco Davila</h1>
-      <p id="perfil-email">fblanco@gmail.com</p>
+  <main class="page-wrapper">
+
+    <!-- VISTA PRINCIPAL DEL PERFIL (DESKTOP - 14 / 15) -->
+    <div id="vista-perfil-principal">
+      <div class="perfil-tabs" role="tablist" aria-label="Secciones de reservas">
+        <button type="button" class="perfil-tab active" data-tab="proximas">Próximas Reservas</button>
+        <button type="button" class="perfil-tab" data-tab="historial">Historial de Servicios</button>
+      </div>
+
+      <div class="perfil-layout">
+        <aside class="perfil-sidebar">
+          <div class="perfil-avatar-circle" aria-hidden="true">👤</div>
+          <h1 id="perfil-nombre-display" class="perfil-nombre">Fabiola Blanco Davila</h1>
+          <p id="perfil-email-display" class="perfil-email">fblanco@gmail.com</p>
+          <button type="button" id="btn-editar-perfil" class="btn-dark-pill">Editar Perfil</button>
+
+          <form id="form-editar-perfil" class="perfil-edit-form" hidden>
+            <div class="form-group">
+              <label for="input-perfil-nombre">Nombre completo</label>
+              <input type="text" id="input-perfil-nombre" required>
+            </div>
+            <div class="form-group">
+              <label for="input-perfil-email">Correo electrónico</label>
+              <input type="email" id="input-perfil-email" required>
+            </div>
+            <div class="modal-actions">
+              <button type="button" id="btn-cancelar-perfil" class="btn-outline">Cancelar</button>
+              <button type="submit" class="btn-primary">Guardar</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="perfil-contenido">
+          <div id="lista-reservas-perfil" class="perfil-reservas-stack"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VISTA DE RESERVA CANCELADA (DESKTOP - 18) -->
+    <section id="vista-reserva-cancelada" class="estado-final-figma" hidden>
+      <h1 class="estado-final-titulo">RESERVA CANCELADA</h1>
+      <p id="detalle-cancelacion-texto" class="estado-final-sub"></p>
+      <button type="button" id="btn-volver-menu-cancelada" class="btn-dark-pill btn-lg-pill">
+        Volver al Menu
+      </button>
     </section>
 
-    <section class="section-block">
-      <div class="perfil-header-row">
-        <h2>Mis Próximas Reservas</h2>
-        <a href="index.html#servicios" class="btn-secondary">+ Nueva Reserva</a>
-      </div>
-      
-      <!-- LISTA DINÁMICA DE RESERVAS -->
-      <div id="lista-mis-reservas" class="cards-list"></div>
-    </section>
   </main>
 
-  <!-- MODAL PARA REPROGRAMAR DESDE MI PERFIL -->
-  <div id="modal-reprogramar" class="modal-overlay" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true">
+  <!-- MODAL DETALLE DEL SERVICIO (DESKTOP - 16) -->
+  <div id="modal-detalle-reserva" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box modal-box-wide" role="dialog" aria-modal="true" aria-labelledby="detalle-titulo">
       <div class="modal-header">
-        <h3>Reprogramar Cita</h3>
-        <button type="button" id="cerrar-reprogramar" class="btn-close">&times;</button>
+        <h3 id="detalle-titulo">Detalle del Servicio</h3>
+        <button type="button" id="cerrar-detalle" class="btn-close" aria-label="Cerrar">&times;</button>
       </div>
-      <form id="form-reprogramar" class="modal-form">
-        <input type="hidden" id="reprogramar-id">
-        <p id="reprogramar-info" class="resumen-servicio"></p>
 
-        <div class="form-group">
-          <label for="reprogramar-fecha">Nueva fecha</label>
-          <input type="date" id="reprogramar-fecha" required>
-        </div>
+      <div id="detalle-cuerpo" class="detalle-cuerpo"></div>
 
-        <div class="form-group">
-          <label for="reprogramar-hora">Nuevo horario</label>
-          <select id="reprogramar-hora" required>
-            <option value="09:00">09:00 AM</option>
-            <option value="11:00">11:00 AM</option>
-            <option value="15:00">03:00 PM</option>
-            <option value="16:00">04:00 PM</option>
-            <option value="18:00">06:00 PM</option>
-          </select>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" id="cancelar-reprogramar" class="btn-outline">Volver</button>
-          <button type="submit" class="btn-primary">Guardar Cambios</button>
-        </div>
-      </form>
+      <div class="modal-actions" style="margin-top: 18px;">
+        <a id="detalle-gcal-link" href="#" target="_blank" rel="noopener" class="btn-calendar" style="width: auto;">
+          📅 Guardar cita en mi Google Calendar
+        </a>
+        <button type="button" id="cerrar-detalle-btn" class="btn-outline">Cerrar</button>
+      </div>
     </div>
   </div>
 
-  <footer>
-    <p>&copy; 2026 ZenCal. Todos los derechos reservados. | Miraflores & San Isidro, Lima</p>
+  <!-- MODAL CONFIRMAR CANCELACIÓN (DESKTOP - 17) -->
+  <div id="modal-confirmar-cancelacion" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box modal-cancel-box" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
+      <h3 id="cancel-modal-title" class="cancel-modal-heading">¿Deseas cancelar tu reserva?</h3>
+      <p class="cancel-modal-copy">
+        Esta acción no se puede deshacer. Se aplicará la política de devolución según los términos de ZenCal.
+      </p>
+      <div class="cancel-modal-actions">
+        <button type="button" id="btn-no-cancelar" class="btn-cancel-no">No, cancelar cita</button>
+        <button type="button" id="btn-si-cancelar" class="btn-cancel-si">Mantener reserva</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-figma">
+    <p class="footer-copy">&copy; 2026 ZenCal. Todos los derechos reservados. | Lima, Perú</p>
   </footer>
 
   <script src="script.js" defer></script>
