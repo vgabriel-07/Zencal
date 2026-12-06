@@ -18,7 +18,7 @@
       <a href="index.html" class="active">Inicio</a>
       <a href="#sedes">Sedes</a>
       <a href="#servicios">Servicios</a>
-      <a href="perfil.html">Mi Perfil</a>
+      <a href="perfil.html">Mi Perfil <span id="badge-reservas" class="nav-badge">0</span></a>
     </nav>
   </header>
 
@@ -27,73 +27,111 @@
     
     <section class="hero">
       <h1>Encuentra tu equilibrio y bienestar</h1>
-      <p>Reserva masajes y terapias en Miraflores y San Isidro.</p>
-      <a href="#sedes" class="btn-secondary">Explorar Sedes</a>
+      <p>Reserva masajes, yoga y terapias en Miraflores y San Isidro con confirmación inmediata.</p>
+      <a href="#servicios" class="btn-secondary">Reservar Ahora</a>
     </section>
 
     <section id="sedes" class="section-block">
       <h2>Nuestras Sedes</h2>
       <div class="cards-grid">
         <article class="card-sede">
-          <h3>Miraflores</h3>
-          <p>Av. Larco 450 — Relajación profunda.</p>
-          <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+          <h3>Sede Miraflores</h3>
+          <p>Av. Larco 450 — Masajes y relajación profunda.</p>
+          <button type="button" class="btn-secondary btn-filtrar-sede" data-sede="Miraflores">Ver Servicios en Miraflores</button>
         </article>
         <article class="card-sede">
-          <h3>San Isidro</h3>
-          <p>Calle Los Pinos 210 — Yoga y salud.</p>
-          <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+          <h3>Sede San Isidro</h3>
+          <p>Calle Los Pinos 210 — Yoga, pilates y salud integral.</p>
+          <button type="button" class="btn-secondary btn-filtrar-sede" data-sede="San Isidro">Ver Servicios en San Isidro</button>
         </article>
       </div>
     </section>
 
     <section id="servicios" class="section-block">
-      <h2>Servicios Destacados</h2>
-      <div class="cards-list">
-        
-        <article class="card">
-          <div class="card-info">
-            <h3>Masaje Relajante</h3>
-            <p><strong>Ubicación:</strong> Miraflores</p>
-            <p><strong>Duración:</strong> 60 min | <strong>Precio:</strong> S/ 80</p>
-            <span class="badge confirmada">Disponible</span>
-          </div>
-          <div>
-            <button class="btn-reservar" data-servicio="Masaje Relajante">Reservar Cita</button>
-            <br>
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cita+en+ZenCal&dates=20261110T150000Z/20261110T160000Z&details=Reserva+confirmada+en+ZenCal.&location=Lima" target="_blank" style="display: inline-block; margin-top: 8px; font-size: 13px; color: #1b3a2b; text-decoration: underline; font-weight: bold;">
-              📅 Guardar cita en mi Google Calendar
-            </a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-info">
-            <h3>Clase de Yoga</h3>
-            <p><strong>Ubicación:</strong> San Isidro</p>
-            <p><strong>Duración:</strong> 45 min | <strong>Precio:</strong> S/ 50</p>
-            <span class="badge confirmada">Disponible</span>
-          </div>
-          <div>
-            <button class="btn-reservar" data-servicio="Clase de Yoga">Reservar Cita</button>
-            <br> 
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cita+en+ZenCal&dates=20261110T150000Z/20261110T160000Z&details=Reserva+confirmada+en+ZenCal.&location=Lima" target="_blank" style="display: inline-block; margin-top: 8px; font-size: 13px; color: #1b3a2b; text-decoration: underline; font-weight: bold;">
-            📅 Guardar cita en mi Google Calendar
-            </a>
-          </div>
-        </article>
-
+      <h2>Catálogo de Servicios</h2>
+      
+      <!-- FILTROS DINÁMICOS -->
+      <div class="filtros-bar" role="group" aria-label="Filtrar servicios por sede">
+        <button type="button" class="filtro-btn active" data-filtro="Todas">Todas las sedes</button>
+        <button type="button" class="filtro-btn" data-filtro="Miraflores">Miraflores</button>
+        <button type="button" class="filtro-btn" data-filtro="San Isidro">San Isidro</button>
       </div>
+
+      <!-- LISTA RENDERIZADA POR JAVASCRIPT -->
+      <div id="lista-servicios" class="cards-list"></div>
     </section>
 
   </main>
+
+  <!-- MODAL DE RESERVA -->
+  <div id="modal-reserva" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Reservar Cita</h3>
+        <button type="button" id="cerrar-modal" class="btn-close" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <form id="form-reserva" class="modal-form">
+        <input type="hidden" id="reserva-id-edicion" value="">
+        
+        <div class="resumen-servicio">
+          <p><strong id="modal-servicio-nombre">Servicio</strong></p>
+          <p id="modal-servicio-detalle" class="texto-suave">Sede • Duración • Precio</p>
+        </div>
+
+        <div class="form-group">
+          <label for="reserva-fecha">Fecha de la cita</label>
+          <input type="date" id="reserva-fecha" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reserva-hora">Horario disponible</label>
+          <select id="reserva-hora" required>
+            <option value="">Selecciona un horario</option>
+            <option value="09:00">09:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="15:00">03:00 PM</option>
+            <option value="16:00">04:00 PM</option>
+            <option value="18:00">06:00 PM</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reserva-nombre">Tu nombre completo</label>
+          <input type="text" id="reserva-nombre" value="Fabiola Blanco Davila" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reserva-email">Correo electrónico</label>
+          <input type="email" id="reserva-email" value="fblanco@gmail.com" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelar-modal" class="btn-outline">Cancelar</button>
+          <button type="submit" class="btn-primary">Confirmar Reserva</button>
+        </div>
+      </form>
+
+      <!-- CONFIRMACIÓN TRAS RESERVAR -->
+      <div id="reserva-confirmada-box" class="confirmacion-box" style="display: none;">
+        <div class="check-icon">✅</div>
+        <h4>¡Reserva Confirmada!</h4>
+        <p id="confirmacion-texto"></p>
+        <div class="confirmacion-links">
+          <a id="btn-google-calendar" href="#" target="_blank" rel="noopener" class="btn-calendar">
+            📅 Guardar cita en mi Google Calendar
+          </a>
+          <a href="perfil.html" class="btn-secondary">Ver en Mi Perfil</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- PIE DE PÁGINA SEMÁNTICO -->
   <footer>
     <p>&copy; 2026 ZenCal. Todos los derechos reservados. | Lima, Perú</p>
   </footer>
 
-  <!-- SCRIPT JS INTERACTIVO -->
   <script src="script.js" defer></script>
 </body>
 </html>
