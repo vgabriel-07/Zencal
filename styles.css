@@ -1,33 +1,457 @@
 /* Estilos Globales y Responsive para ZenCal */
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-html, body { width: 100%; overflow-x: hidden; background-color: #f3f7f4; color: #2c3e50; display: flex; flex-direction: column; min-height: 100vh; }
-.navbar { background-color: #dbebe0; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); flex-wrap: wrap; }
-.logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: bold; color: #2d5a3f; }
-.nav-links a { text-decoration: none; color: #333; margin-left: 15px; font-weight: 500; font-size: 14px; }
-.nav-links a.active, .nav-links a:hover { color: #2d5a3f; font-weight: bold; }
-.container { width: 100%; max-width: 950px; margin: 20px auto; padding: 0 15px; flex: 1; }
-.hero { text-align: center; padding: 35px 15px; background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); margin-bottom: 25px; }
-.hero h1 { color: #1b3a2a; margin-bottom: 10px; font-size: 24px; }
-.hero p { color: #555; margin-bottom: 20px; font-size: 14px; }
-.section-block { margin-bottom: 30px; }
-.section-block h2 { color: #1b3a2a; margin-bottom: 15px; text-align: center; font-size: 20px; }
-.cards-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
-@media (min-width: 600px) { .cards-grid { grid-template-columns: 1fr 1fr; } }
-.card-sede { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); text-align: center; }
-.card-sede h3 { color: #1b3a2a; margin-bottom: 8px; }
-.card-sede p { color: #555; font-size: 13px; margin-bottom: 12px; }
-button, .btn-secondary { cursor: pointer; border: none; border-radius: 8px; padding: 10px 16px; font-weight: bold; background-color: #2d5a3f; color: white; text-decoration: none; display: inline-block; font-size: 14px; }
-button:hover, .btn-secondary:hover { background-color: #21432e; }
-.cards-list { display: flex; flex-direction: column; gap: 15px; }
-.card { background-color: #ffffff; padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 12px; }
-@media (min-width: 500px) { .card { flex-direction: row; justify-content: space-between; align-items: center; } }
-.card-info h3 { color: #1b3a2a; margin-bottom: 5px; font-size: 16px; }
-.card-info p { color: #555; font-size: 13px; margin-bottom: 3px; }
-.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-top: 5px; }
-.badge.confirmada { background-color: #d4edda; color: #155724; }
-footer { text-align: center; padding: 15px; background-color: #e2ece5; font-size: 12px; color: #555; margin-top: 30px; }
-button, .btn, a.btn {
-  padding: 14px 24px !important;
-  min-height: 48px !important;
-  font-size: 16px !important;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #f3f7f4;
+  color: #2c3e50;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* NAVEGACIÓN */
+.navbar {
+  background-color: #dbebe0;
+  padding: 15px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #2d5a3f;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: #2d5a3f;
+  font-weight: bold;
+}
+
+.nav-badge {
+  background-color: #2d5a3f;
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+
+/* CONTENEDORES Y HERO */
+.container {
+  width: 100%;
+  max-width: 950px;
+  margin: 24px auto;
+  padding: 0 16px;
+  flex: 1;
+}
+
+.hero {
+  text-align: center;
+  padding: 36px 20px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  color: #1b3a2a;
+  margin-bottom: 10px;
+  font-size: 26px;
+}
+
+.hero p {
+  color: #555;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.avatar-perfil {
+  font-size: 46px;
+  background-color: #dbebe0;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+}
+
+.section-block {
+  margin-bottom: 32px;
+}
+
+.section-block h2 {
+  color: #1b3a2a;
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 21px;
+}
+
+.perfil-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.perfil-header-row h2 {
+  margin-bottom: 0;
+}
+
+/* TARJETAS Y GRIDS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card-sede {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  text-align: center;
+}
+
+.card-sede h3 {
+  color: #1b3a2a;
+  margin-bottom: 8px;
+}
+
+.card-sede p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+/* FILTROS */
+.filtros-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filtro-btn {
+  background-color: #ffffff;
+  color: #2d5a3f;
+  border: 1.5px solid #2d5a3f;
+  padding: 10px 18px !important;
+  min-height: 42px !important;
+  font-size: 14px !important;
+}
+
+.filtro-btn.active,
+.filtro-btn:hover {
+  background-color: #2d5a3f;
+  color: #ffffff;
+}
+
+/* LISTA DE SERVICIOS Y RESERVAS */
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 18px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.card-cancelada {
+  opacity: 0.65;
+}
+
+.tag-categoria {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #2d5a3f;
+  background-color: #e8f3ec;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.card-info h3 {
+  color: #1b3a2a;
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+
+.card-info p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.badge.confirmada {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge.cancelada {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.link-calendar {
+  display: inline-block;
+  font-size: 13px;
+  color: #1b3a2b;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* BOTONES */
+button, .btn-secondary, .btn-primary, .btn-danger, .btn-outline, .btn-calendar {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  min-height: 46px;
+  font-weight: bold;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary, .btn-secondary {
+  background-color: #2d5a3f;
+  color: white;
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+  background-color: #21432e;
+}
+
+.btn-danger {
+  background-color: #a93226;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #88261c;
+}
+
+.btn-outline {
+  background-color: #eef2ef;
+  color: #2c3e50;
+}
+
+.btn-outline:hover {
+  background-color: #dce3de;
+}
+
+.btn-calendar {
+  background-color: #1b3a2b;
+  color: #ffffff;
+  width: 100%;
+}
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  color: #1b3a2a;
+  font-size: 19px;
+}
+
+.btn-close {
+  background: transparent;
+  color: #555;
+  font-size: 26px;
+  padding: 0 8px;
+  min-height: auto;
+}
+
+.resumen-servicio {
+  background-color: #f3f7f4;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  color: #1b3a2a;
+  font-size: 14px;
+}
+
+.texto-suave {
+  color: #555;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5ce;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #2c3e50;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.confirmacion-box {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.check-icon {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+.confirmacion-box h4 {
+  color: #1b3a2a;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.confirmacion-box p {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.confirmacion-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* PIE DE PÁGINA */
+footer {
+  text-align: center;
+  padding: 16px;
+  background-color: #e2ece5;
+  font-size: 13px;
+  color: #555;
+  margin-top: 32px;
 }
