@@ -1,46 +1,118 @@
-// Catálogo base de servicios de ZenCal
-const SERVICIOS_ZENCAL = [
+// Categorías visuales del prototipo Figma (Desktop - 1)
+const CATEGORIAS_ZENCAL = [
   {
-    id: 'masaje-relajante',
-    nombre: 'Masaje Relajante Descontracturante',
-    sede: 'Miraflores',
-    direccion: 'Av. Larco 450, Miraflores, Lima',
-    duracionMin: 60,
-    precio: 80,
-    categoria: 'Masajes'
+    id: 'masajes',
+    nombre: 'Masajes terapéuticos',
+    keywords: ['masaje', 'terapeutico', 'terapéutico', 'relajante', 'descontracturante'],
+    imagen: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=700&q=80'
   },
   {
-    id: 'clase-yoga',
-    nombre: 'Clase de Yoga Integral',
-    sede: 'San Isidro',
-    direccion: 'Calle Los Pinos 210, San Isidro, Lima',
-    duracionMin: 45,
-    precio: 50,
-    categoria: 'Yoga'
+    id: 'yoga',
+    nombre: 'Yoga',
+    keywords: ['yoga', 'respiracion', 'respiración', 'equilibrio'],
+    imagen: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80'
   },
   {
-    id: 'terapia-piedras',
-    nombre: 'Terapia con Piedras Calientes',
-    sede: 'Miraflores',
-    direccion: 'Av. Larco 450, Miraflores, Lima',
-    duracionMin: 75,
-    precio: 110,
-    categoria: 'Spa'
+    id: 'relajacion',
+    nombre: 'Terapias de relajación',
+    keywords: ['relajacion', 'relajación', 'terapia', 'piedras', 'calma'],
+    imagen: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=700&q=80'
   },
   {
-    id: 'pilates-reformer',
-    nombre: 'Sesión de Pilates Reformer',
-    sede: 'San Isidro',
-    direccion: 'Calle Los Pinos 210, San Isidro, Lima',
-    duracionMin: 50,
-    precio: 65,
-    categoria: 'Pilates'
+    id: 'spa',
+    nombre: 'Spa',
+    keywords: ['spa', 'facial', 'hidroterapia', 'wellness'],
+    imagen: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=80'
+  },
+  {
+    id: 'pilates',
+    nombre: 'Pilates',
+    keywords: ['pilates', 'reformer', 'postura', 'movilidad'],
+    imagen: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80'
   }
+];
+
+// Empresas / Centros disponibles alineados al prototipo Figma (Desktop - 7)
+const EMPRESAS_ZENCAL = [
+  {
+    id: 'centro-wellness',
+    nombre: 'Centro Wellness',
+    distrito: 'Miraflores, Lima',
+    direccion: 'Av. Larco 450, Miraflores, Lima',
+    servicio: 'Masaje Relajante Descontracturante',
+    categoriaId: 'masajes',
+    precio: 80,
+    duracionMin: 60,
+    rating: '4.8',
+    imagen: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80'
+  },
+  {
+    id: 'relax-spa-premium',
+    nombre: 'Relax Spa Premium',
+    distrito: 'San Isidro, Lima',
+    direccion: 'Calle Los Pinos 210, San Isidro, Lima',
+    servicio: 'Terapia de Relajación y Spa',
+    categoriaId: 'relajacion',
+    precio: 55,
+    duracionMin: 45,
+    rating: '4.6',
+    imagen: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80'
+  },
+  {
+    id: 'zen-balance',
+    nombre: 'Zen & Balance',
+    distrito: 'Barranco, Lima',
+    direccion: 'Av. Pedro de Osma 320, Barranco, Lima',
+    servicio: 'Clase de Yoga Integral',
+    categoriaId: 'yoga',
+    precio: 60,
+    duracionMin: 50,
+    rating: '3.8',
+    imagen: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80'
+  },
+  {
+    id: 'haniel',
+    nombre: 'Haniel',
+    distrito: 'Surco, Lima',
+    direccion: 'Av. Caminos del Inca 780, Santiago de Surco, Lima',
+    servicio: 'Sesión de Pilates Reformer',
+    categoriaId: 'pilates',
+    precio: 50,
+    duracionMin: 50,
+    rating: '4.2',
+    imagen: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80'
+  },
+  {
+    id: 'yao-ling-spa',
+    nombre: 'Yao Ling Spa',
+    distrito: 'Magdalena, Lima',
+    direccion: 'Jr. Leoncio Prado 540, Magdalena del Mar, Lima',
+    servicio: 'Circuito Spa y Relajación',
+    categoriaId: 'spa',
+    precio: 60,
+    duracionMin: 60,
+    rating: '3.9',
+    imagen: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=80'
+  }
+];
+
+const HORARIOS_DISPONIBLES = [
+  { valor: '09:00', etiqueta: '09:00 AM' },
+  { valor: '11:00', etiqueta: '11:00 AM' },
+  { valor: '13:00', etiqueta: '01:00 PM' },
+  { valor: '15:00', etiqueta: '03:00 PM' },
+  { valor: '16:00', etiqueta: '04:00 PM' },
+  { valor: '18:00', etiqueta: '06:00 PM' }
 ];
 
 const STORAGE_KEY = 'zencal_reservas_v1';
 
-// Obtener reservas desde localStorage (con una cita inicial de ejemplo la primera vez)
+function obtenerFechaManana() {
+  const hoy = new Date();
+  hoy.setDate(hoy.getDate() + 1);
+  return hoy.toISOString().split('T')[0];
+}
+
 function obtenerReservas() {
   const guardadas = localStorage.getItem(STORAGE_KEY);
   if (guardadas) {
@@ -49,9 +121,8 @@ function obtenerReservas() {
   const inicial = [
     {
       id: 'ZC-1001',
-      servicioId: 'masaje-relajante',
       nombreServicio: 'Masaje Relajante Descontracturante',
-      sede: 'Miraflores',
+      sede: 'Centro Wellness — Miraflores, Lima',
       direccion: 'Av. Larco 450, Miraflores, Lima',
       duracionMin: 60,
       precio: 80,
@@ -71,10 +142,10 @@ function guardarReservas(lista) {
   actualizarContadorNavbar();
 }
 
-function obtenerFechaManana() {
-  const hoy = new Date();
-  hoy.setDate(hoy.getDate() + 1);
-  return hoy.toISOString().split('T')[0];
+function actualizarContadorNavbar() {
+  const badges = document.querySelectorAll('#badge-reservas');
+  const activas = obtenerReservas().filter(r => r.estado === 'Confirmada').length;
+  badges.forEach(b => (b.textContent = activas));
 }
 
 function formatearFechaLegible(fechaISO, hora24) {
@@ -88,7 +159,6 @@ function formatearFechaLegible(fechaISO, hora24) {
   return `${textoFecha.charAt(0).toUpperCase() + textoFecha.slice(1)} — ${h12}:${String(m).padStart(2, '0')} ${ampm}`;
 }
 
-// Genera el enlace real y dinámico para Google Calendar
 function generarUrlGoogleCalendar(reserva) {
   const [anio, mes, dia] = reserva.fecha.split('-').map(Number);
   const [hora, min] = reserva.hora.split(':').map(Number);
@@ -104,48 +174,98 @@ function generarUrlGoogleCalendar(reserva) {
     action: 'TEMPLATE',
     text: `ZenCal: ${reserva.nombreServicio}`,
     dates: `${formatGCal(inicio)}/${formatGCal(fin)}`,
-    details: `Reserva ${reserva.id} confirmada en ZenCal.\nCliente: ${reserva.cliente}\nSede: ${reserva.sede}\nPrecio: S/ ${reserva.precio}`,
+    details: `Reserva ${reserva.id} confirmada en ZenCal.\nCentro: ${reserva.sede}\nCliente: ${reserva.cliente}\nPrecio: S/ ${reserva.precio}`,
     location: reserva.direccion
   });
 
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-function actualizarContadorNavbar() {
-  const badges = document.querySelectorAll('#badge-reservas');
-  const activas = obtenerReservas().filter(r => r.estado === 'Confirmada').length;
-  badges.forEach(b => (b.textContent = activas));
-}
-
-// ==========================================
-// LÓGICA DE INICIO (index.html)
-// ==========================================
 function inicializarInicio() {
-  const contenedorServicios = document.getElementById('lista-servicios');
-  if (!contenedorServicios) return;
+  const gridCategorias = document.getElementById('grid-categorias');
+  const listaEmpresas = document.getElementById('lista-empresas');
+  if (!gridCategorias || !listaEmpresas) return;
 
-  let filtroActual = 'Todas';
-  let servicioSeleccionado = null;
+  let categoriaActiva = null;
+  let terminoBusqueda = '';
+  let empresaSeleccionada = null;
 
-  function renderizarServicios() {
-    const filtrados =
-      filtroActual === 'Todas'
-        ? SERVICIOS_ZENCAL
-        : SERVICIOS_ZENCAL.filter(s => s.sede === filtroActual);
+  function renderizarCategorias() {
+    gridCategorias.innerHTML = CATEGORIAS_ZENCAL.map(
+      cat => `
+      <button
+        type="button"
+        class="categoria-card ${categoriaActiva === cat.id ? 'active' : ''}"
+        data-categoria="${cat.id}"
+      >
+        <div class="categoria-img-wrap">
+          <img src="${cat.imagen}" alt="${cat.nombre}" loading="lazy">
+        </div>
+        <div class="categoria-titulo">${cat.nombre}</div>
+      </button>
+    `
+    ).join('');
 
-    contenedorServicios.innerHTML = filtrados
-      .map(
-        s => `
-        <article class="card">
-          <div class="card-info">
-            <span class="tag-categoria">${s.categoria}</span>
-            <h3>${s.nombre}</h3>
-            <p><strong>Sede:</strong> ${s.sede} (${s.direccion})</p>
-            <p><strong>Duración:</strong> ${s.duracionMin} min | <strong>Precio:</strong> S/ ${s.precio}</p>
-            <span class="badge confirmada">Disponible hoy</span>
+    gridCategorias.querySelectorAll('.categoria-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-categoria');
+        categoriaActiva = categoriaActiva === id ? null : id;
+        renderizarCategorias();
+        renderizarEmpresas();
+        document.getElementById('empresas-disponibles').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+
+  function renderizarEmpresas() {
+    const query = terminoBusqueda.trim().toLowerCase();
+
+    const filtradas = EMPRESAS_ZENCAL.filter(emp => {
+      const coincideCat = !categoriaActiva || emp.categoriaId === categoriaActiva;
+      const coincideTexto =
+        !query ||
+        emp.nombre.toLowerCase().includes(query) ||
+        emp.distrito.toLowerCase().includes(query) ||
+        emp.servicio.toLowerCase().includes(query);
+      return coincideCat && coincideTexto;
+    });
+
+    const catObj = CATEGORIAS_ZENCAL.find(c => c.id === categoriaActiva);
+    document.getElementById('subtitulo-empresas').textContent = catObj
+      ? `Mostrando opciones para "${catObj.nombre}". Elige el centro que prefieras.`
+      : 'Elige el centro o especialista disponible según distrito, precio y calificación.';
+
+    if (filtradas[0]) {
+      document.getElementById('imagen-empresa-destacada').src = filtradas[0].imagen;
+    }
+
+    document.getElementById('contador-empresas').textContent =
+      `${filtradas.length} ${filtradas.length === 1 ? 'opción' : 'opciones'}`;
+
+    if (filtradas.length === 0) {
+      listaEmpresas.innerHTML = `
+        <div class="empresa-item-card">
+          <div class="empresa-meta">
+            <h3>No encontramos centros con ese filtro</h3>
+            <p class="empresa-distrito">Prueba buscando otro servicio o limpia el filtro.</p>
           </div>
-          <div class="card-actions">
-            <button type="button" class="btn-primary btn-abrir-reserva" data-id="${s.id}">
+        </div>
+      `;
+      return;
+    }
+
+    listaEmpresas.innerHTML = filtradas
+      .map(
+        emp => `
+        <article class="empresa-item-card">
+          <div class="empresa-meta">
+            <h3>${emp.nombre}</h3>
+            <p class="empresa-distrito">${emp.distrito} • ${emp.servicio}</p>
+            <p class="empresa-precio">S/ ${emp.precio}</p>
+          </div>
+          <div class="empresa-right-col">
+            <span class="empresa-rating">★ ${emp.rating}</span>
+            <button type="button" class="btn-primary btn-reservar-empresa" data-empresa="${emp.id}">
               Reservar Cita
             </button>
           </div>
@@ -154,55 +274,82 @@ function inicializarInicio() {
       )
       .join('');
 
-    document.querySelectorAll('.btn-abrir-reserva').forEach(btn => {
+    listaEmpresas.querySelectorAll('.btn-reservar-empresa').forEach(btn => {
       btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
+        const id = btn.getAttribute('data-empresa');
         abrirModalReserva(id);
       });
     });
   }
 
-  // Botones de filtro por sede
-  document.querySelectorAll('.filtro-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      filtroActual = btn.getAttribute('data-filtro');
-      renderizarServicios();
-    });
+  // Buscador en vivo
+  document.getElementById('buscador-servicios').addEventListener('input', e => {
+    terminoBusqueda = e.target.value;
+    const texto = terminoBusqueda.toLowerCase();
+    const catCoincidente = CATEGORIAS_ZENCAL.find(cat =>
+      cat.keywords.some(k => texto.includes(k))
+    );
+    categoriaActiva = catCoincidente ? catCoincidente.id : null;
+    renderizarCategorias();
+    renderizarEmpresas();
   });
 
-  // Botones dentro de las tarjetas de Sedes
-  document.querySelectorAll('.btn-filtrar-sede').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const sede = btn.getAttribute('data-sede');
-      filtroActual = sede;
-      document.querySelectorAll('.filtro-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-filtro') === sede);
-      });
-      renderizarServicios();
-      document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' });
-    });
+  document.getElementById('btn-mostrar-todos').addEventListener('click', () => {
+    categoriaActiva = null;
+    terminoBusqueda = '';
+    document.getElementById('buscador-servicios').value = '';
+    renderizarCategorias();
+    renderizarEmpresas();
   });
 
-  // Control del Modal de Reserva
+  // Botón "Más información →" en ZenCal para los negocios
+  document.getElementById('btn-mas-info-negocios').addEventListener('click', () => {
+    const extra = document.getElementById('info-negocios-expandida');
+    extra.hidden = !extra.hidden;
+  });
+
+  // Modal de reserva con chips de horario
   const modal = document.getElementById('modal-reserva');
   const form = document.getElementById('form-reserva');
   const boxConfirmacion = document.getElementById('reserva-confirmada-box');
   const inputFecha = document.getElementById('reserva-fecha');
+  const selectHora = document.getElementById('reserva-hora');
+  const chipsHorarios = document.getElementById('chips-horarios');
 
-  function abrirModalReserva(servicioId) {
-    servicioSeleccionado = SERVICIOS_ZENCAL.find(s => s.id === servicioId);
-    if (!servicioSeleccionado) return;
+  function renderizarChipsHorarios(horaSeleccionada = '16:00') {
+    selectHora.value = horaSeleccionada;
+    chipsHorarios.innerHTML = HORARIOS_DISPONIBLES.map(
+      h => `
+      <button
+        type="button"
+        class="hora-chip ${h.valor === horaSeleccionada ? 'selected' : ''}"
+        data-hora="${h.valor}"
+      >
+        ${h.etiqueta}
+      </button>
+    `
+    ).join('');
 
-    document.getElementById('modal-titulo').textContent = 'Agendar Cita en ZenCal';
-    document.getElementById('modal-servicio-nombre').textContent = servicioSeleccionado.nombre;
+    chipsHorarios.querySelectorAll('.hora-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-hora');
+        renderizarChipsHorarios(val);
+      });
+    });
+  }
+
+  function abrirModalReserva(empresaId) {
+    empresaSeleccionada = EMPRESAS_ZENCAL.find(e => e.id === empresaId);
+    if (!empresaSeleccionada) return;
+
+    document.getElementById('modal-servicio-nombre').textContent =
+      `${empresaSeleccionada.nombre} — ${empresaSeleccionada.servicio}`;
     document.getElementById('modal-servicio-detalle').textContent =
-      `Sede ${servicioSeleccionado.sede} • ${servicioSeleccionado.duracionMin} min • S/ ${servicioSeleccionado.precio}`;
+      `${empresaSeleccionada.distrito} • ${empresaSeleccionada.duracionMin} min • S/ ${empresaSeleccionada.precio}`;
 
-    const manana = obtenerFechaManana();
     inputFecha.min = new Date().toISOString().split('T')[0];
-    inputFecha.value = manana;
+    inputFecha.value = obtenerFechaManana();
+    renderizarChipsHorarios('16:00');
 
     form.style.display = 'flex';
     boxConfirmacion.style.display = 'none';
@@ -223,21 +370,20 @@ function inicializarInicio() {
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!servicioSeleccionado) return;
+    if (!empresaSeleccionada) return;
 
-    const fecha = document.getElementById('reserva-fecha').value;
-    const hora = document.getElementById('reserva-hora').value;
+    const fecha = inputFecha.value;
+    const hora = selectHora.value;
     const cliente = document.getElementById('reserva-nombre').value.trim();
     const email = document.getElementById('reserva-email').value.trim();
 
     const nuevaReserva = {
       id: 'ZC-' + Math.floor(1000 + Math.random() * 9000),
-      servicioId: servicioSeleccionado.id,
-      nombreServicio: servicioSeleccionado.nombre,
-      sede: servicioSeleccionado.sede,
-      direccion: servicioSeleccionado.direccion,
-      duracionMin: servicioSeleccionado.duracionMin,
-      precio: servicioSeleccionado.precio,
+      nombreServicio: empresaSeleccionada.servicio,
+      sede: `${empresaSeleccionada.nombre} — ${empresaSeleccionada.distrito}`,
+      direccion: empresaSeleccionada.direccion,
+      duracionMin: empresaSeleccionada.duracionMin,
+      precio: empresaSeleccionada.precio,
       fecha,
       hora,
       cliente,
@@ -249,142 +395,22 @@ function inicializarInicio() {
     reservas.unshift(nuevaReserva);
     guardarReservas(reservas);
 
-    // Mostrar pantalla de confirmación dentro del modal
     form.style.display = 'none';
     boxConfirmacion.style.display = 'block';
     document.getElementById('confirmacion-texto').innerHTML = `
       Código: <strong>${nuevaReserva.id}</strong><br>
-      <strong>${nuevaReserva.nombreServicio}</strong> en Sede ${nuevaReserva.sede}<br>
+      <strong>${nuevaReserva.sede}</strong><br>
+      ${nuevaReserva.nombreServicio}<br>
       ${formatearFechaLegible(fecha, hora)}
     `;
     document.getElementById('btn-google-calendar').href = generarUrlGoogleCalendar(nuevaReserva);
   });
 
-  renderizarServicios();
-}
-
-// ==========================================
-// LÓGICA DE MI PERFIL (perfil.html)
-// ==========================================
-function inicializarPerfil() {
-  const listaReservasEl = document.getElementById('lista-mis-reservas');
-  if (!listaReservasEl) return;
-
-  const modalRep = document.getElementById('modal-reprogramar');
-  const formRep = document.getElementById('form-reprogramar');
-
-  function renderizarMisReservas() {
-    const reservas = obtenerReservas();
-
-    if (reservas.length === 0) {
-      listaReservasEl.innerHTML = `
-        <div class="card" style="justify-content: center; text-align: center; padding: 30px;">
-          <div>
-            <p style="margin-bottom: 12px;">Aún no tienes reservas agendadas.</p>
-            <a href="index.html#servicios" class="btn-secondary">Explorar Servicios</a>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    listaReservasEl.innerHTML = reservas
-      .map(r => {
-        const esCancelada = r.estado === 'Cancelada';
-        const urlCal = generarUrlGoogleCalendar(r);
-        return `
-          <article class="card ${esCancelada ? 'card-cancelada' : ''}">
-            <div class="card-info">
-              <span class="tag-categoria">Código: ${r.id}</span>
-              <h3>${r.nombreServicio}</h3>
-              <p><strong>Ubicación:</strong> Sede ${r.sede} — ${r.direccion}</p>
-              <p><strong>Fecha:</strong> ${formatearFechaLegible(r.fecha, r.hora)}</p>
-              <p><strong>Precio:</strong> S/ ${r.precio} (${r.duracionMin} min)</p>
-              <span class="badge ${esCancelada ? 'cancelada' : 'confirmada'}">${r.estado}</span>
-              ${
-                !esCancelada
-                  ? `<div style="margin-top: 8px;">
-                      <a href="${urlCal}" target="_blank" rel="noopener" class="link-calendar">
-                        📅 Añadir a Google Calendar
-                      </a>
-                    </div>`
-                  : ''
-              }
-            </div>
-            ${
-              !esCancelada
-                ? `<div class="card-actions">
-                    <button type="button" class="btn-secondary btn-modificar" data-id="${r.id}">Modificar</button>
-                    <button type="button" class="btn-danger btn-cancelar" data-id="${r.id}">Cancelar</button>
-                  </div>`
-                : ''
-            }
-          </article>
-        `;
-      })
-      .join('');
-
-    // Acción Cancelar
-    document.querySelectorAll('.btn-cancelar').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
-        if (!confirm('¿Estás segura de que deseas cancelar esta reserva?')) return;
-        const reservas = obtenerReservas().map(r =>
-          r.id === id ? { ...r, estado: 'Cancelada' } : r
-        );
-        guardarReservas(reservas);
-        renderizarMisReservas();
-      });
-    });
-
-    // Acción Modificar (abrir modal)
-    document.querySelectorAll('.btn-modificar').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
-        const reserva = obtenerReservas().find(r => r.id === id);
-        if (!reserva) return;
-
-        document.getElementById('reprogramar-id').value = reserva.id;
-        document.getElementById('reprogramar-info').textContent =
-          `${reserva.nombreServicio} — Sede ${reserva.sede}`;
-        const inputFecha = document.getElementById('reprogramar-fecha');
-        inputFecha.min = new Date().toISOString().split('T')[0];
-        inputFecha.value = reserva.fecha;
-        document.getElementById('reprogramar-hora').value = reserva.hora;
-
-        modalRep.classList.add('open');
-        modalRep.setAttribute('aria-hidden', 'false');
-      });
-    });
-  }
-
-  function cerrarModalRep() {
-    modalRep.classList.remove('open');
-    modalRep.setAttribute('aria-hidden', 'true');
-  }
-
-  document.getElementById('cerrar-reprogramar').addEventListener('click', cerrarModalRep);
-  document.getElementById('cancelar-reprogramar').addEventListener('click', cerrarModalRep);
-
-  formRep.addEventListener('submit', e => {
-    e.preventDefault();
-    const id = document.getElementById('reprogramar-id').value;
-    const nuevaFecha = document.getElementById('reprogramar-fecha').value;
-    const nuevaHora = document.getElementById('reprogramar-hora').value;
-
-    const reservas = obtenerReservas().map(r =>
-      r.id === id ? { ...r, fecha: nuevaFecha, hora: nuevaHora } : r
-    );
-    guardarReservas(reservas);
-    cerrarModalRep();
-    renderizarMisReservas();
-  });
-
-  renderizarMisReservas();
+  renderizarCategorias();
+  renderizarEmpresas();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   actualizarContadorNavbar();
   inicializarInicio();
-  inicializarPerfil();
 });
